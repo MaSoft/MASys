@@ -91,7 +91,7 @@ footer { text-align: center; padding: 32px; color: var(--text-light); font-size:
 
 <nav>
   <div class="nav-title">MASys</div>
-  <div class="nav-subtitle">Manual de usuario &middot; v5.7.3</div>
+  <div class="nav-subtitle">Manual de usuario &middot; v6.2.1</div>
   <ul>
     <li class="section-title">Empezar</li>
     <li><a href="#intro">Introducción y propósito</a></li>
@@ -149,6 +149,10 @@ footer { text-align: center; padding: 32px; color: var(--text-light); font-size:
     <li><a href="#iconos-conf" class="sub">&#9881;&#65039; Configuración</a></li>
     <li><a href="#asoc">&#128279; Extensiones y programas</a></li>
     <li><a href="#carac">&#129513; Características de Windows</a></li>
+    <li><a href="#esr">&#128225; Escáner de red</a></li>
+    <li><a href="#esr-escaner" class="sub">Escáner, mapa y ficha</a></li>
+    <li><a href="#esr-pest" class="sub">Resto de pestañas</a></li>
+    <li><a href="#esr-opciones" class="sub">Opciones</a></li>
     <li><a href="#red">&#129514; Herramientas de red</a></li>
     <li><a href="#red-diag" class="sub">&#128300; Diagnóstico por capas</a></li>
     <li><a href="#red-cons" class="sub">&#128270; Consultas</a></li>
@@ -168,9 +172,24 @@ footer { text-align: center; padding: 32px; color: var(--text-light); font-size:
     <li><a href="#perm-analisis" class="sub">&#9888;&#65039; Análisis de permisos</a></li>
     <li><a href="#perm-acceso" class="sub">&#129517; Acceso de una cuenta</a></li>
     <li><a href="#perm-copias" class="sub">&#128190; Copias y restauración</a></li>
+    <li><a href="#sa">&#128423; Servidor de archivos (MAPermisos)</a></li>
+    <li><a href="#sa-recursos" class="sub">Recursos y SMB</a></li>
+    <li><a href="#sa-altas" class="sub">Altas y bajas</a></li>
+    <li><a href="#sa-quien" class="sub">Quién llega y matriz</a></li>
+    <li><a href="#sa-cuentas" class="sub">Cuentas</a></li>
+    <li><a href="#sa-actividad" class="sub">Actividad</a></li>
+    <li><a href="#sa-auditoria" class="sub">Auditoría</a></li>
+    <li><a href="#sa-unidades" class="sub">Unidades de red</a></li>
+    <li><a href="#esp">&#128190; Espacio en disco (MASize)</a></li>
+    <li><a href="#esp-analisis" class="sub">Analizar y Carpetas</a></li>
+    <li><a href="#esp-pest" class="sub">Resto de pestañas</a></li>
+    <li><a href="#nub">&#9729;&#65039; Nubes y remotos (MArchivos)</a></li>
+    <li><a href="#nub-explorar" class="sub">Explorar y Conexiones</a></li>
+    <li><a href="#nub-pest" class="sub">Resto de pestañas</a></li>
+    <li><a href="#grupos">&#128450;&#65039; Grupos y bloqueados</a></li>
     <li><a href="#informes">&#127760; Informes HTML</a></li>
     <li class="section-title">Referencia</li>
-    <li><a href="#rev54">&#128337; Novedades por versión (5.4 – 5.7.3)</a></li>
+    <li><a href="#rev54">&#128337; Novedades por versión (5.4 – 6.2.1)</a></li>
     <li><a href="#opciones">Opciones y valores</a></li>
     <li><a href="#archivos">Archivos que genera</a></li>
     <li><a href="#ejemplos">Ejemplos de uso</a></li>
@@ -181,9 +200,9 @@ footer { text-align: center; padding: 32px; color: var(--text-light); font-size:
 
 <main>
 <div class="page-header">
-  <span class="version">Versión 5.7.3 &middot; Windows 10 y 11</span>
+  <span class="version">Versión 6.2.1 &middot; Windows 10 y 11</span>
   <h1>MASys</h1>
-  <div class="tagline">Herramienta de técnico IT para Windows: 44 secciones en seis categorías y el Dashboard para revisar, reparar y documentar un equipo, más acceso remoto, agente de análisis, base de conocimiento, Microsoft 365 y móviles Android.</div>
+  <div class="tagline">Herramienta de técnico IT para Windows: 47 secciones en seis categorías y el Dashboard para revisar, reparar y documentar un equipo, más acceso remoto, agente de análisis, base de conocimiento, Microsoft 365 y móviles Android.</div>
 </div>
 
 <!-- ================================================================== -->
@@ -193,8 +212,8 @@ footer { text-align: center; padding: 32px; color: var(--text-light); font-size:
 <div class="module-grid">
 <div class="module-card"><h4>&#128202; Dashboard</h4><ul><li>Salud del equipo de 0 a 100 con sus motivos</li><li>Cambios desde la última visita</li><li>Resumen de cada módulo</li></ul></div>
 <div class="module-card"><h4>&#128187; Sistema (12)</h4><ul><li>Hardware, Windows, registro, iconos, extensiones y características</li><li>Estabilidad, procesos, inicio, servicios, actualizaciones, variables y eventos</li></ul></div>
-<div class="module-card"><h4>&#128190; Disco y Archivos (4)</h4><ul><li>Carpetas compartidas y sus permisos</li><li>Unidades de red, búsqueda de archivos y salud de los discos</li></ul></div>
-<div class="module-card"><h4>&#127760; Red (7)</h4><ul><li>WiFi, conexiones, firewall, escritorio remoto, adaptadores y red local</li><li>Diagnóstico por capas y consultas</li></ul></div>
+<div class="module-card"><h4>&#128190; Disco y Archivos (6)</h4><ul><li>Carpetas compartidas, sus permisos y el servidor de archivos</li><li>Unidades de red, búsqueda de archivos y salud de los discos</li><li>Espacio en disco, nubes y remotos</li></ul></div>
+<div class="module-card"><h4>&#127760; Red (8)</h4><ul><li>WiFi, conexiones, firewall, escritorio remoto, adaptadores y red local</li><li>Escáner de red con memoria de cada red</li><li>Diagnóstico por capas y consultas</li></ul></div>
 <div class="module-card"><h4>&#128101; Usuarios y Seguridad (9)</h4><ul><li>Usuarios, credenciales, certificados, correo y navegadores</li><li>Active Directory, directivas, sesiones y seguridad</li></ul></div>
 <div class="module-card"><h4>&#128421;&#65039; Hardware y Periféricos (5)</h4><ul><li>Controladores, impresoras, USB, gráficas y monitores, Bluetooth</li></ul></div>
 <div class="module-card"><h4>&#128230; Administración (7)</h4><ul><li>Software, tareas, PowerShell, licencias, winget, SQL Server</li><li>Inventario de migración</li></ul></div>
@@ -252,11 +271,11 @@ footer { text-align: center; padding: 32px; color: var(--text-light); font-size:
   <div class="flow-step">La sección carga sus datos al abrirla por primera vez</div>
   <div class="flow-step">&#128260; Actualizar vuelve a leerlos</div>
 </div>
-<p><strong>Instalador:</strong> <code>MASys_Setup_v5.7.3.exe</code> se instala para el usuario actual en <code>%LOCALAPPDATA%\Programs\MASys</code>, sin pedir administrador; crea el acceso en el menú Inicio y, si se marca, en el escritorio. Al actualizar o desinstalar no se borran los datos (<code>multisys.db</code>, <code>movil.db</code>, <code>INFORMES</code>, <code>BACKUPS</code>, <code>SCRIPTS</code>, <code>COPIAS_MOVIL</code>). Si MASys está abierto, el instalador pide cerrarlo.</p>
-<p><strong>Portable:</strong> descomprimir <code>MASys_Portable_v5.7.3.zip</code> en cualquier carpeta y abrir <code>MASys.exe</code>. Todo se guarda dentro de esa carpeta. Los móviles enlazados solo se pueden leer con la misma cuenta de Windows que los enlazó.</p>
-<p><strong>Ejecutable único:</strong> <code>MASys_v5.7.3.exe</code> es MASys en un solo archivo; los datos se guardan en la carpeta donde esté.</p>
+<p><strong>Instalador:</strong> <code>MASys_Setup_v6.2.1.exe</code> se instala para el usuario actual en <code>%LOCALAPPDATA%\Programs\MASys</code>, sin pedir administrador; crea el acceso en el menú Inicio y, si se marca, en el escritorio. Al actualizar o desinstalar no se borran los datos (<code>multisys.db</code>, <code>movil.db</code>, <code>INFORMES</code>, <code>BACKUPS</code>, <code>SCRIPTS</code>, <code>COPIAS_MOVIL</code>). Si MASys está abierto, el instalador pide cerrarlo.</p>
+<p><strong>Portable:</strong> descomprimir <code>MASys_Portable_v6.2.1.zip</code> en cualquier carpeta y abrir <code>MASys.exe</code>. Todo se guarda dentro de esa carpeta. Los móviles enlazados solo se pueden leer con la misma cuenta de Windows que los enlazó.</p>
+<p><strong>Ejecutable único:</strong> <code>MASys_v6.2.1.exe</code> es MASys en un solo archivo; los datos se guardan en la carpeta donde esté.</p>
 <pre><span class="comment">:: Despliegue sin ventanas (GPO o scripts de administración)</span>
-<span class="cmd">MASys_Setup_v5.7.3.exe</span> <span class="param">/VERYSILENT /SUPPRESSMSGBOXES /TASKS=</span><span class="string">"desktopicon"</span></pre>
+<span class="cmd">MASys_Setup_v6.2.1.exe</span> <span class="param">/VERYSILENT /SUPPRESSMSGBOXES /TASKS=</span><span class="string">"desktopicon"</span></pre>
 <p><strong>Permisos:</strong> <code>MASys.exe</code> pide administrador al abrirse (Windows muestra el aviso de Control de cuentas). Para mirar basta un usuario normal; ver <a href="#requisitos">Requisitos</a>.</p>
 <p>Las secciones se pueden ocultar, reordenar y guardar en perfiles con nombre desde <strong>&#9881;&#65039; Configuración y perfiles</strong>.</p>
 </section>
@@ -287,7 +306,7 @@ footer { text-align: center; padding: 32px; color: var(--text-light); font-size:
 </ul></div>
 <div class="module-card"><h4>&Aacute;rbol lateral</h4><ul>
 <li><strong>&#128269; Buscar secci&oacute;n&hellip;</strong>: filtra el &aacute;rbol por nombre.</li>
-<li>El Dashboard y las 44 secciones en seis categor&iacute;as. Cada secci&oacute;n carga sus datos la primera vez que se abre.</li>
+<li>El Dashboard y las 47 secciones en seis categor&iacute;as. Cada secci&oacute;n carga sus datos la primera vez que se abre.</li>
 <li>Debajo: <strong>&#128218; Base de conocimiento</strong>, <strong>&#128421;&#65039; Acceso remoto</strong>, <strong>&#128241; M&oacute;viles Android</strong>, <strong>&#9881;&#65039; Configuraci&oacute;n y perfiles</strong> y <strong>&#128191; Copias de Seguridad</strong>.</li>
 </ul></div>
 <div class="module-card"><h4>Barra inferior</h4><ul>
@@ -801,10 +820,10 @@ footer { text-align: center; padding: 32px; color: var(--text-light); font-size:
 <tr><td><strong><strong>Configuraci&#243;n de MASys</strong></strong></td><td>Ajustes propios: lista negra, v&#237;nculos winget, avisos validados y cat&#225;logo de scripts.</td></tr>
 <tr><td><strong><strong>Bases de datos SQL Server</strong></strong></td><td>BACKUP DATABASE (.bak) de una instancia local, con autenticaci&#243;n de Windows.</td></tr>
 <tr><td><strong><strong>Forense / auditor&#237;a</strong></strong></td><td>Captura pericial con el motor MaPeriT &#8212; en caliente sobre el equipo en marcha o en fr&#237;o sobre un disco conectado sin arrancar &#8212; con consola elevada, informe HTML y cadena de custodia.</td></tr>
-<tr><td><strong><code>MASys_Setup_v5.7.3.exe</code></strong></td><td>Instalador Inno Setup por usuario, sin administrador, en <code>%LOCALAPPDATA%\Programs\MASys</code>. Al actualizar sustituye <code>_internal\</code> y no toca los datos ni <code>SCRIPTS\</code>. Al desinstalar los datos se quedan. Admite <code>/SILENT</code> y <code>/VERYSILENT /SUPPRESSMSGBOXES</code></td></tr>
-<tr><td><strong><code>MASys_Portable_v5.7.3.zip</code></strong></td><td>La misma compilaci&#243;n con <code>SCRIPTS\</code>, manual, ficha, licencia de libpff y <code>LEEME_PORTABLE.txt</code>. Todo se guarda dentro de su carpeta</td></tr>
-<tr><td><strong><code>MASys_Agente_v5.7.3.exe</code></strong></td><td>Agente de an&#225;lisis para enviar al cliente (onefile, <code>INSTALL\MASys_Agente.spec</code>); el instalador y la portable lo dejan en <code>AGENTE\</code></td></tr>
-<tr><td><strong><code>unico\MASys_v5.7.3.exe</code></strong></td><td>Un solo ejecutable (PyInstaller onefile, <code>INSTALL\MASys_unico.spec</code>); los datos se guardan junto a &#233;l</td></tr>
+<tr><td><strong><code>MASys_Setup_v6.2.1.exe</code></strong></td><td>Instalador Inno Setup por usuario, sin administrador, en <code>%LOCALAPPDATA%\Programs\MASys</code>. Al actualizar sustituye <code>_internal\</code> y no toca los datos ni <code>SCRIPTS\</code>. Al desinstalar los datos se quedan. Admite <code>/SILENT</code> y <code>/VERYSILENT /SUPPRESSMSGBOXES</code></td></tr>
+<tr><td><strong><code>MASys_Portable_v6.2.1.zip</code></strong></td><td>La misma compilaci&#243;n con <code>SCRIPTS\</code>, manual, ficha, licencia de libpff y <code>LEEME_PORTABLE.txt</code>. Todo se guarda dentro de su carpeta</td></tr>
+<tr><td><strong><code>MASys_Agente_v6.2.1.exe</code></strong></td><td>Agente de an&#225;lisis para enviar al cliente (onefile, <code>INSTALL\MASys_Agente.spec</code>); el instalador y la portable lo dejan en <code>AGENTE\</code></td></tr>
+<tr><td><strong><code>unico\MASys_v6.2.1.exe</code></strong></td><td>Un solo ejecutable (PyInstaller onefile, <code>INSTALL\MASys_unico.spec</code>); los datos se guardan junto a &#233;l</td></tr>
 </tbody></table></div>
 </section>
 
@@ -981,6 +1000,63 @@ footer { text-align: center; padding: 32px; color: var(--text-light); font-size:
 </tbody></table></div>
 <p>Los cambios no reinician el equipo: si Windows lo necesita, se avisa al terminar («Windows pide reiniciar para terminar»). Si ya hay un reinicio pendiente, se indica arriba de la tabla.</p>
 <div class="alert-warning">Sin permisos de administrador solo se ven las características (no las capacidades como RSAT u OpenSSH) y no se puede cambiar nada.</div>
+</section>
+
+<!-- ================================================================== -->
+<section id="esr">
+<h2>&#128225; Escáner de red</h2>
+<p>Categoría <strong>Red</strong>, justo después de &#128269; Red Local (que sigue igual). Desde la 5.8.0 es la operativa de <strong>MAScanRed</strong> dentro de MASys: escáner de IP y de puertos con memoria de cada red, comparación de escaneos, IP duplicadas, revisión de seguridad sin atacar nada y calidad de la conexión. La memoria es propia de MASys (<code>escaner_red.db</code>, junto a <code>multisys.db</code>) e independiente de la de MAScanRed.</p>
+<div class="alert alert-info"><strong>Vigilancia con la aplicación cerrada:</strong> el vigilante (tarea programada de Windows) es solo de MAScanRed. En MASys las alertas y la presencia salen de los escaneos que se hacen desde aquí.</div>
+<div class="feature-list">
+<div class="feature-item"><div class="feature-icon">&#128506;&#65039;</div><div class="feature-text"><strong>Tabla o mapa</strong>El router en el centro y los equipos alrededor por tipo.</div></div>
+<div class="feature-item"><div class="feature-icon">&#129504;</div><div class="feature-text"><strong>Memoria por red</strong>Cada red se reconoce por la MAC de su router: alias, notas, historial de IP y de puertos.</div></div>
+<div class="feature-item"><div class="feature-icon">&#9888;&#65039;</div><div class="feature-text"><strong>Conflictos de IP</strong>IP duplicadas, IP fijas dentro del DHCP e IP libres seguras.</div></div>
+<div class="feature-item"><div class="feature-icon">&#128737;&#65039;</div><div class="feature-text"><strong>Seguridad</strong>Router suplantado, DHCP falso, doble NAT, UPnP, Telnet, SMBv1, RDP sin NLA, FTP anónimo…</div></div>
+</div>
+
+<h3 id="esr-escaner">&#128225; Escáner, mapa y ficha</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>Control</th><th>Qué hace</th></tr></thead>
+<tbody>
+<tr><td>Rango</td><td>Desplegable editable con las redes de este equipo y los últimos rangos: <code>192.168.1.0/24</code>, <code>192.168.1.1-254</code> o IP sueltas separadas por comas (máximo 4096 direcciones). Intro escanea.</td></tr>
+<tr><td>&#9654;&#65039; Escanear</td><td>En segundo plano con barra de avance y &#9209; Parar. Al terminar se guarda en el perfil de su red (lo crea si es nueva) y avisa en la barra de estado si hay alertas.</td></tr>
+<tr><td>Identificar</td><td>Marcado: nombres (NetBIOS, mDNS, DNS, UPnP, SNMP, web, SMB), puertos habituales y sistema. Sin marcar: solo quién está (más rápido).</td></tr>
+<tr><td>&#128203; Tabla / &#128506;&#65039; Mapa</td><td>Mapa: rueda = zoom, arrastrar = mover, clic = elegir, clic derecho = alias, &#127919; Centrar. Halo naranja = nuevo, anillo rojo = crítico, punto verde/gris = conectado/desconectado.</td></tr>
+<tr><td>Tipo · Estado · Buscar</td><td>Filtros con recuento (Nuevo, Conocido, Crítico, IP duplicada) y búsqueda en todas las columnas.</td></tr>
+<tr><td>Ficha (derecha)</td><td>Acciones: &#128194; carpetas, &#127760; web, &#128421;&#65039; escritorio remoto, &#9000;&#65039; SSH, &#128193; FTP, &#128246; ping continuo, &#129517; traza, &#128268; puertos, &#128200; calidad, &#9889; encender (Wake-on-LAN) y &#8943; copiar IP/MAC/nombre, reiniciar o apagar (con confirmación y aviso en la pantalla del equipo). Datos averiguados, <strong>anotaciones</strong> (alias, ubicación, tipo, crítico, IP fija, notas; &#128190; Guardar / &#10005; Olvidar), historial de IP y de puertos y presencia de 7 días.</td></tr>
+<tr><td>Clic derecho en cualquier tabla</td><td>Poner, cambiar o quitar el alias y copiar la IP. El alias sale en todas las pestañas.</td></tr>
+</tbody></table></div>
+
+<h3 id="esr-pest">Resto de pestañas</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>Pestaña</th><th>Qué muestra y qué se puede hacer</th></tr></thead>
+<tbody>
+<tr><td>&#128202; Resumen</td><td>Red, equipos, nuevos en 7 días, alertas sin leer, conflictos, seguridad, último escaneo y Npcap; tabla «para revisar» (doble clic lleva a su pestaña); &#127760; informe completo de la red en HTML; marcar alertas como leídas.</td></tr>
+<tr><td>&#128268; Puertos</td><td>IP o rango + lista (60 más usados, 1-1024 y habituales, todos o a medida). «Versión» identifica el servicio. &#128187; Todos los equipos del último escaneo. Riesgo de cada puerto (Peligro, Advertencia, No reconocido) con su motivo y aviso arriba. Doble clic abre web, escritorio remoto, SSH, FTP o carpetas.</td></tr>
+<tr><td>&#128187; Dispositivos</td><td>Todo lo que se ha visto en la red con sus anotaciones, primera y última vez, IP distintas y si está conectado; ficha a la derecha.</td></tr>
+<tr><td>&#128256; Comparar</td><td>Dos escaneos de la misma red: nuevos, ya no está, cambio de IP, otra MAC en la misma IP, puertos abiertos/cerrados y cambio de nombre.</td></tr>
+<tr><td>&#9888;&#65039; Conflictos de IP</td><td>Rango DHCP (se guarda por red y se comprueba que sea de la subred), conflictos de los últimos días e IP libres recomendadas (nunca usadas y fuera del DHCP).</td></tr>
+<tr><td>&#128737;&#65039; Seguridad</td><td>&#128737;&#65039; Revisar: la red y los equipos del último escaneo (solo se pregunta). Los críticos se guardan como alerta.</td></tr>
+<tr><td>&#128200; Calidad</td><td>Latencia media, mínima y máxima, variación y pérdida (vacío = todos los equipos del último escaneo; máximo 256); gráfica de cada ping del equipo elegido.</td></tr>
+<tr><td>&#128276; Alertas</td><td>Alertas de los escaneos (solo sin leer, marcar como leídas) y presencia por horas de 24 horas, 3 o 7 días.</td></tr>
+<tr><td>&#127760; Redes</td><td>Perfiles guardados: usar una red (doble clic), nombre y notas, &#10005; Quitar (borra toda su memoria, con confirmación).</td></tr>
+</tbody></table></div>
+
+<h3 id="esr-opciones">&#9881;&#65039; Opciones</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>Opción</th><th>Por defecto</th><th>Qué hace</th></tr></thead>
+<tbody>
+<tr><td><span class="param-name">Conexiones a la vez</span></td><td><span class="badge badge-default">128</span></td><td>Hilos del barrido (16-512).</td></tr>
+<tr><td><span class="param-name">Comunidad SNMP</span></td><td><span class="badge badge-default">public</span></td><td>Para leer nombre y modelo por SNMP v1.</td></tr>
+<tr><td><span class="param-name">Usar Npcap</span></td><td><span class="badge badge-default">Sí</span></td><td>Si está instalado: ARP y DHCP en bruto (IP duplicadas y servidores DHCP falsos en el momento).</td></tr>
+<tr><td><span class="param-name">Conectados en vivo cada</span></td><td><span class="badge badge-default">60 s</span></td><td>Solo mientras la sección está a la vista; 0 = no comprobar.</td></tr>
+<tr><td><span class="param-name">Espera por puerto · Pings · Entre pings</span></td><td><span class="badge badge-default">700 ms · 20 · 250 ms</span></td><td>Puertos y calidad.</td></tr>
+<tr><td><span class="param-name">Conflictos de IP: últimos</span></td><td><span class="badge badge-default">7 días</span></td><td>Periodo que se revisa.</td></tr>
+<tr><td><span class="param-name">Usuario SSH · Aviso antes de apagar</span></td><td><span class="badge badge-optional">vacío · 30 s</span></td><td>Acciones sobre equipos.</td></tr>
+<tr><td><span class="param-name">&#128229; Instalar Npcap…</span></td><td>—</td><td>Descarga de npcap.com, comprueba la firma de Nmap Software LLC y abre su instalador (lo aceptas tú). Queda en el historial de reparaciones.</td></tr>
+<tr><td><span class="param-name">&#10005; Borrar las alertas leídas</span></td><td>—</td><td>Con confirmación; la memoria de las redes no se toca.</td></tr>
+</tbody></table></div>
+<p>La barra inferior (CSV, HTML, PDF) exporta la tabla de la pestaña activa.</p>
 </section>
 
 <section id="red">
@@ -1242,6 +1318,118 @@ footer { text-align: center; padding: 32px; color: var(--text-light); font-size:
 <div class="alert-warning"><strong>Qué se restaura.</strong> Se comparan y escriben el propietario, si la herencia está cortada y los permisos puestos a mano. Lo heredado lo recalcula Windows desde la carpeta de arriba, igual que hace el Explorador. Las carpetas que hay en el destino y no estaban en la copia no se tocan. Antes de restaurar se guarda una copia de cómo estaba el destino.</div>
 </section>
 
+<!-- ================================================================== -->
+<section id="sa">
+<h2>&#128423; Servidor de archivos (operativa de MAPermisos)</h2>
+<p>Desde la 5.9.0, <strong>&#128194; Carpetas Compartidas</strong> trae también la operativa de <strong>MAPermisos</strong> en siete pestañas más, después de las de permisos. El motor de permisos es el ampliado de MAPermisos (copia propia): además corrige dos fallos que tenía MASys (una entrada añadida y quitada antes de guardar no se quitaba, y «Todos» salía como <code>S-1-1-0</code> en los permisos de red). Las copias de permisos siguen siendo <code>.msysperm</code> en <code>INFORMES\PERMISOS</code> y ahora también se abren las <code>.maperm</code> de MAPermisos.</p>
+<div class="alert alert-info"><strong>Lo que se queda solo en MAPermisos:</strong> el recolector (tarea programada que apunta quién se conecta y qué abre con la aplicación cerrada) y las copias de permisos programadas.</div>
+<p>Las pestañas <em>Altas y bajas</em>, <em>Quién llega y matriz</em> y <em>Cuentas</em> trabajan sobre lo leído en <strong>&#128193; Permisos de carpetas</strong>; las demás leen el propio equipo.</p>
+
+<h3 id="sa-recursos">&#128423; Recursos y SMB</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>Subpestaña</th><th>Qué muestra y qué se puede hacer</th></tr></thead>
+<tbody>
+<tr><td>&#128194; Recursos</td><td>Cada recurso con su carpeta, conectados, enumeración basada en acceso, archivos sin conexión, cifrado, cuota y descripción; a la derecha sus permisos de red. <strong>&#9881;&#65039; Configurar…</strong> (enumeración, archivos sin conexión, cifrado), <strong>&#127760; Permisos de red…</strong> (añadir y quitar con la lista exacta de cambios y copia previa) y <strong>&#128193; Permisos de la carpeta</strong> (o doble clic: la lee en Permisos de carpetas). «Administrativos» enseña C$, ADMIN$…</td></tr>
+<tr><td>&#128421;&#65039; Servidor SMB y avisos</td><td>SMB 1, SMB 2/3, cifrado, firma obligatoria, sesiones anónimas… con lo que significa cada opción, y los avisos con la acción recomendada.</td></tr>
+<tr><td>&#128450;&#65039; DFS</td><td>Espacios de nombres DFS del servidor.</td></tr>
+<tr><td>&#129517; Acceso efectivo</td><td>Para una cuenta: permiso de red, permiso NTFS y el acceso real en cada recurso (el más restrictivo de los dos).</td></tr>
+</tbody></table></div>
+
+<h3 id="sa-altas">&#128101; Altas y bajas</h3>
+<p><strong>Copiar permisos</strong> (B recibe los permisos propios de A: alta de alguien con el mismo puesto), <strong>Sustituir cuenta</strong> (lo de A pasa a B y A se quita) o <strong>Retirar cuenta</strong> (baja de A), en toda la carpeta leída o en una subcarpeta, opcionalmente también el propietario y los permisos de red. <strong>&#128269; Ver cambios</strong> calcula la lista exacta sin tocar nada; <strong>&#10004;&#65039; Aplicar</strong> pide confirmación, guarda antes una copia en Copias de permisos, deja la entrada en el historial de reparaciones y vuelve a leer lo cambiado.</p>
+
+<h3 id="sa-quien">&#128270; Quién llega y matriz</h3>
+<p><strong>Quién llega a una carpeta</strong>: cuentas con alguna entrada (propia o heredada), su nivel y a qué se aplica; al elegir un grupo se ven sus miembros, también los de grupos anidados. <strong>Matriz</strong>: carpetas hasta los niveles indicados × cuentas, con el nivel de cada una (sin desplegar grupos), opcionalmente sin las cuentas de administración. Se exporta con la barra inferior.</p>
+
+<h3 id="sa-cuentas">&#129706; Cuentas</h3>
+<p><strong>&#128260; Comprobar</strong>: cada cuenta y grupo con permisos propios en lo leído (salvo las integradas de Windows) con su estado (activa, inactiva tras los días indicados, nunca ha entrado, desactivada, bloqueada, eliminada), último inicio de sesión, en cuántas carpetas, nivel más alto y recursos. A la derecha, los miembros del grupo elegido o escrito.</p>
+
+<h3 id="sa-actividad">&#128994; Actividad</h3>
+<p>Quién está conectado ahora (usuario, equipo, IP, origen: red local, red propia o externa, desde cuándo, sin actividad, archivos abiertos, recursos, protocolo) y qué archivos tiene abiertos. «Automático» actualiza cada N segundos solo mientras la pestaña está a la vista. <strong>&#10005; Cerrar sesión</strong> y <strong>&#10005; Cerrar archivo</strong> piden confirmación (se pierden los cambios sin guardar) y quedan en el historial. «Redes propias» marca como de la casa redes que no son privadas (VPN, otras sedes).</p>
+
+<h3 id="sa-auditoria">&#128203; Auditoría</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>Subpestaña</th><th>Qué hace</th></tr></thead>
+<tbody>
+<tr><td>&#9881;&#65039; Estado</td><td>Qué apunta Windows (recursos compartidos, detalle de archivos, sistema de archivos, inicios y cierres de sesión): cada casilla activa o desactiva con confirmación. La primera vez se guarda cómo estaba en <code>BACKUPS\AUDITORIA</code> y <strong>&#8617;&#65039; Restaurar configuración</strong> la deja igual. Tamaño del registro de Seguridad (cambiar y volver al anterior).</td></tr>
+<tr><td>&#128065;&#65039; Carpetas vigiladas</td><td><strong>&#128065;&#65039; Vigilar carpeta…</strong> (con o sin lecturas) y <strong>&#10005; Dejar de vigilar</strong> (restaura la auditoría que tenía).</td></tr>
+<tr><td>&#128220; Eventos</td><td><strong>&#128229; Leer eventos</strong> de los últimos N días (también los registros archivados si se marca); se guardan en <code>permisos_eventos.db</code> sin duplicar. Filtro por tipo de evento y búsqueda.</td></tr>
+<tr><td>&#128268; Sesiones de red</td><td>Cada inicio de sesión emparejado con su cierre: usuario, IP, origen, tipo, entrada, salida y duración.</td></tr>
+<tr><td>&#9888;&#65039; Alertas</td><td>Cuentas que borran o renombran al menos N elementos en M minutos.</td></tr>
+</tbody></table></div>
+
+<h3 id="sa-unidades">&#128506;&#65039; Unidades de red</h3>
+<p>Las unidades de este equipo (las conectadas y las fijas de cada perfil, también de usuarios sin sesión abierta) con si apuntan a este servidor, las que reparte la directiva de grupo y las credenciales guardadas del usuario que ejecuta MASys (sin contraseñas).</p>
+</section>
+
+<!-- ================================================================== -->
+<section id="esp">
+<h2>&#128190; Espacio en disco (operativa de MASize)</h2>
+<p>Categoría <strong>Disco y Archivos</strong>, después de &#128189; Discos Duros (que sigue igual). Desde la 6.0.0 es la operativa de <strong>MASize</strong> dentro de MASys: qué carpetas, archivos y aplicaciones llenan cada unidad y cómo recuperar el espacio. El motor es una copia propia del de MASize; los ajustes (<code>espacio_ajustes.json</code>) y el historial de análisis (<code>HISTORIAL_ESPACIO</code>) van junto a <code>multisys.db</code> y son independientes de los de MASize.</p>
+<div class="feature-list">
+<div class="feature-item"><div class="feature-icon">&#9889;</div><div class="feature-text"><strong>Tabla de la unidad</strong>Como administrador, las unidades NTFS se leen de su tabla de archivos (unas 3 veces más rápido).</div></div>
+<div class="feature-item"><div class="feature-icon">&#128506;&#65039;</div><div class="feature-text"><strong>Mapa y anillos</strong>Cuadros proporcionales al tamaño y reparto por carpeta, clase y tipo.</div></div>
+<div class="feature-item"><div class="feature-icon">&#128101;</div><div class="feature-text"><strong>Repetidos de verdad</strong>Tamaño, principio y final y, por último, el contenido entero.</div></div>
+<div class="feature-item"><div class="feature-icon">&#129529;</div><div class="feature-text"><strong>Limpieza segura</strong>Se mide antes y se registra paso a paso, con informe.</div></div>
+</div>
+
+<h3 id="esp-analisis">&#128189; Analizar y &#128193; Carpetas</h3>
+<p><strong>Unidades</strong>: cada unidad con lo usado y lo libre (doble clic para analizarla), <strong>&#128194; Analizar una carpeta…</strong>, <strong>&#127760; Ruta de red…</strong> y las analizadas hace poco. Sin administrador se avisa de que el análisis va carpeta a carpeta.</p>
+<p><strong>Carpetas</strong>: árbol ordenado por tamaño con «% del padre» en barra y la clase de cada carpeta (Sistema, Aplicaciones, Usuario, Datos de programas, Temporales); los archivos sueltos se leen al abrir cada carpeta. A la derecha, el detalle de la elegida (cifras, qué ocupa dentro, reparto por clase y por tipo). Buscar por nombre (Intro = siguiente), volver a analizar, analizar la de arriba, informe HTML y carpetas a CSV. Clic derecho: abrir, copiar ruta, ver en el mapa, analizar solo esa carpeta, <strong>&#129529; Vaciar con seguridad</strong> (si es una carpeta de Windows que se puede vaciar) y Papelera o borrar definitivamente. Las carpetas de Windows, de programas y de los usuarios enteras no se borran.</p>
+
+<h3 id="esp-pest">Resto de pestañas</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>Pestaña</th><th>Qué hace</th></tr></thead>
+<tbody>
+<tr><td>&#128506;&#65039; Mapa</td><td>Cuadros del tamaño de cada carpeta con el color del tipo que más ocupa; clic = elegir, doble clic = entrar, Subir, Inicio y Ver en Carpetas.</td></tr>
+<tr><td>&#128450;&#65039; Tipos</td><td>Cuánto ocupa cada tipo (vídeo, fotos, documentos…) y cada extensión; doble clic en una extensión = sus archivos grandes.</td></tr>
+<tr><td>&#128230; Archivos grandes</td><td>Desde el tamaño elegido, por tipo, antigüedad y nombre. Abrir, <strong>&#8505;&#65039; Información</strong> (qué es, de qué programa o usuario, quién lo tiene abierto y si se puede eliminar), Explorador, Papelera o borrar, CSV.</td></tr>
+<tr><td>&#128111; Repetidos</td><td>En lo analizado o en otra carpeta: tamaño mínimo, solo con el mismo nombre y qué copia se conserva (la más antigua, la más nueva o la de una carpeta). Se marcan solas las que sobran; nunca se pueden marcar todas las de un grupo.</td></tr>
+<tr><td>&#129513; Aplicaciones</td><td>Programas y apps de la Tienda como Sistema, Usuario o Tienda, para todos o este usuario, con el tamaño real medido y el que dice Windows; abrir su carpeta y abrir su desinstalador (queda en el historial).</td></tr>
+<tr><td>&#129529; Limpieza</td><td>21 elementos (temporales, cachés, Papeleras, Windows Update, Windows.old, registros de eventos, hibernación, controladores antiguos, DISM…). Primero se mide; lo que no puede ir a la Papelera solo se marca con «Borrar definitivamente». Barra de avance, registro de pasos y exportarlo a .txt o .html.</td></tr>
+<tr><td>&#128339; Historial</td><td>Los análisis guardados; comparar uno con el anterior de la misma carpeta, o dos, para ver qué crece y qué baja.</td></tr>
+<tr><td>&#9881;&#65039; Opciones</td><td>Método (tabla de la unidad o carpeta a carpeta), carpetas a la vez, desde qué tamaño se apuntan los archivos, guardar el historial y cuántos análisis, y modo de borrado de serie.</td></tr>
+</tbody></table></div>
+<div class="alert-warning"><strong>Borrar.</strong> Todo borrado pide confirmación con lo que se va a quitar y su tamaño y queda en el historial de reparaciones. «Borrar definitivamente» no pasa por la Papelera y no se puede deshacer.</div>
+</section>
+
+<!-- ================================================================== -->
+<section id="nub">
+<h2>&#9729;&#65039; Nubes y remotos (operativa de MArchivos escritorio)</h2>
+<p>Categoría <strong>Disco y Archivos</strong>, después de &#128190; Espacio en disco. Desde la 6.1.0 MASys trabaja con nubes (OneDrive, Google Drive, Dropbox, Box, pCloud, Yandex Disk, MEGA, S3) y remotos (carpetas de red SMB, FTP, SFTP, WebDAV) como MArchivos escritorio: ver, copiar y mover entre ellos y este equipo, comparar carpetas y ponerlos como letra de unidad. Usa su propio <code>rclone</code> (<code>msys\tools\rclone\rclone.exe</code>, licencia MIT en <code>licencias\rclone</code>).</p>
+<div class="alert alert-info"><strong>Conexiones propias y cifradas.</strong> Son independientes de las de MArchivos y se guardan en <code>NUBES\rclone.conf</code>, cifradas por rclone con una clave protegida con DPAPI: solo este usuario de Windows en este equipo puede leerlas. De las nubes con inicio de sesión solo se guarda el permiso, nunca la contraseña.</div>
+
+<h3 id="nub-explorar">&#128194; Explorar y &#128273; Conexiones</h3>
+<p><strong>Explorar</strong>: dos paneles; cada uno en cualquier sitio (nube, remoto, unidad o favorito) con atrás, subir, tamaño de la carpeta, favorito, actualizar y filtro. Copiar o mover al otro panel con los botones, el clic derecho o arrastrando (Mayús al soltar = mover); «Copiar a…» y «Mover a…» a cualquier carpeta; nueva carpeta, cambiar nombre, enlace para compartir, vista previa (imágenes y texto dentro; lo demás con su programa), intercambiar paneles y eliminar (en local, a la Papelera). Atajos: F5, Supr, F2, Retroceso y Alt+Izquierda.</p>
+<p><strong>Conexiones</strong>: tabla con el espacio de cada nube. <strong>&#10133; Añadir conexión</strong> abre el panel lateral: el tipo y luego nombre y datos, o «Iniciar sesión» en el navegador (eliges la cuenta). <strong>&#128270; Buscar en la red</strong> encuentra equipos con carpetas compartidas, SFTP o FTP. Probar, editar, cambiar nombre y quitar (los archivos de la nube no se tocan).</p>
+
+<h3 id="nub-pest">Resto de pestañas</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>Pestaña</th><th>Qué hace</th></tr></thead>
+<tbody>
+<tr><td>&#128260; Transferencias</td><td>Cola con estado, barra de avance y «copiado de total · velocidad · quedan · archivo»; pausar, reanudar, reintentar, descartar (pasa al historial) y cancelar. Mover = copiar, comprobar que llegó igual y quitar solo lo comprobado. Historial con informe HTML y vaciar.</td></tr>
+<tr><td>&#128256; Comparar</td><td>Carpeta A y B de cualquier sitio (o solo por tamaño, más rápido). Lo que está solo en un lado sale marcado y lo distinto sin marcar; copiar lo marcado de A a B o de B a A. <strong>Borrar de A / de B</strong> borra DEFINITIVAMENTE lo que se ve en la tabla (filtro «Ver»), con el desglose antes. Avisa si la copia está dentro de una subcarpeta de un lado.</td></tr>
+<tr><td>&#128189; Unidades</td><td>Una nube o un remoto como letra de unidad (solo lectura si se quiere) mientras MASys está abierto; abrir, quitar (espera a que suba lo pendiente) y guardar para otra vez. Necesita WinFsp (se avisa y se da el enlace de descarga).</td></tr>
+<tr><td>&#9881;&#65039; Opciones</td><td>Transferencias a la vez (1-6), qué hacer si ya existe en el destino, vaciar la vista previa y quitar los favoritos.</td></tr>
+</tbody></table></div>
+<div class="alert-warning"><strong>Borrar.</strong> Eliminar en una nube con papelera propia la deja en ella; en un remoto, y con «Borrar de A/B», no se puede deshacer. Todo pide confirmación y queda en el historial de reparaciones.</div>
+</section>
+
+<!-- ================================================================== -->
+<section id="grupos">
+<h2>&#128450;&#65039; Grupos y bloqueados (Procesos y Servicios, operativa de MAProcess y MAServ)</h2>
+<p>Desde la 6.2.0, &#9881;&#65039; Procesos y &#128736;&#65039; Servicios tienen dos subpestañas: la lista de siempre y <strong>&#128450;&#65039; Grupos y bloqueados</strong>. También se llega desde el clic derecho de la lista: <em>Añadir a grupo…</em> y <em>Añadir bloqueo</em>.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Función</th><th>Qué hace</th></tr></thead>
+<tbody>
+<tr><td>Grupos</td><td>Nombre, descripción y color. Añadir miembros desde lo que hay en el equipo (con buscador) o escribiendo el nombre; quitar, cambiar el nombre en el grupo; acciones sobre todo el grupo (procesos: finalizar, suspender, reanudar; servicios: iniciar, detener, reiniciar) o sobre uno con el clic derecho.</td></tr>
+<tr><td>CSV</td><td>Exportar e importar un grupo con el mismo CSV de MAProcess y MAServ (<code>tipo,nombre,descripcion,color</code>), así se pasan grupos entre las apps. Un CSV de procesos no se importa como servicios ni al revés.</td></tr>
+<tr><td>&#128274; BLOQUEADOS (servicios)</td><td>Tipo de inicio a Deshabilitado y detenido. Al quitar el bloqueo vuelve el tipo de inicio que tenía. «Aplicar el bloqueo» lo repite con los que alguien haya vuelto a habilitar.</td></tr>
+<tr><td>&#128274; BLOQUEADOS (procesos)</td><td>Bloquear finaliza ahora todas sus instancias; «Aplicar el bloqueo» finaliza las que se hayan vuelto a abrir.</td></tr>
+</tbody></table></div>
+<div class="alert-warning"><strong>Sin vigilancia en MASys.</strong> Finalizar un proceso bloqueado en cuanto arranca, las alertas y el relanzar automático son la vigilancia de MAProcess y MAServ y se quedan solo en esas apps. No se bloquean procesos críticos o de Windows ni servicios críticos (el equipo quedaría inestable).</div>
+</section>
+
 <section id="informes">
 <h2>&#127760; Informes HTML</h2>
 <p>Todos los informes HTML de MASys (el de la barra inferior de cada sección, el informe completo del Dashboard, las tablas de los diálogos de Soporte, Navegadores, los datos de navegador y el informe del móvil) usan el mismo diseño. Se abren en cualquier navegador, sin internet.</p>
@@ -1267,7 +1455,7 @@ footer { text-align: center; padding: 32px; color: var(--text-light); font-size:
 </section>
 
 <section id="rev54">
-<h2>&#128337; Novedades por versión (5.4 – 5.7.3)</h2>
+<h2>&#128337; Novedades por versión (5.4 – 6.2.1)</h2>
 <p>La versión 5.4 es una revisión completa de MASys: cada sección, cada botón de solo lectura y cada sincronización se
 probó contra un equipo real, y las acciones que cambian el sistema se probaron con elementos de prueba propios (un usuario,
 un servicio, una tarea, una regla de firewall, un certificado, una impresora, una unidad de red&#8230;) que se borraron después.</p>
@@ -1353,6 +1541,16 @@ PowerShell en <code>INFORMES\M365\&lt;herramienta&gt;</code> con sus plantillas 
 listo para adaptar. Prueba siempre primero con <code>-Simular</code>.</p>
 <p>Además: toda acción que cambia el sistema queda en el historial de reparaciones; un error inesperado ya no cierra MASys (avisa
 y sigue abierto); y el icono de eliminar es &#10005; en todos los botones y menús.</p>
+<h3>&#128225; Esc&aacute;ner de red (5.8)</h3>
+<p>Nueva secci&oacute;n en Red con la operativa de MAScanRed: escaneo de IP y puertos con memoria de cada red, mapa, comparar escaneos, conflictos de IP, revisi&oacute;n de seguridad, calidad de la conexi&oacute;n y alertas. Ver <a href="#esr">Esc&aacute;ner de red</a>.</p>
+<h3>&#128423; Servidor de archivos (5.9)</h3>
+<p>Carpetas Compartidas suma siete pesta&ntilde;as con la operativa de MAPermisos (recursos y SMB, altas y bajas, qui&eacute;n llega, cuentas, actividad, auditor&iacute;a y unidades de red) y el motor de permisos ampliado. Ver <a href="#sa">Servidor de archivos</a>.</p>
+<h3>&#128190; Espacio en disco (6.0)</h3>
+<p>Nueva secci&oacute;n en Disco y Archivos con la operativa de MASize. Ver <a href="#esp">Espacio en disco</a>.</p>
+<h3>&#9729;&#65039; Nubes y remotos (6.1)</h3>
+<p>Nueva secci&oacute;n en Disco y Archivos con la operativa de MArchivos escritorio: nubes y servidores SMB, FTP, SFTP y WebDAV. Ver <a href="#nub">Nubes y remotos</a>.</p>
+<h3>&#128450;&#65039; Grupos y bloqueados (6.2)</h3>
+<p>Procesos y Servicios tienen la subpesta&ntilde;a Grupos y bloqueados (la operativa de MAProcess y MAServ, sin su vigilancia). En la 6.2.1 la rueda del rat&oacute;n pasa las fichas del Dashboard igual que &#9650; / &#9660;.</p>
 <h3>Correcciones de la 5.7.3</h3>
 <ul>
 <li><strong>&#9881;&#65039; Procesos</strong> y <strong>&#128736;&#65039; Servicios</strong>: el hash del ejecutable salía vacío si la ruta tenía corchetes (<code>[</code> <code>]</code>).</li>
@@ -1514,7 +1712,7 @@ Dirección = <span class="string">midominio.ddns.net</span>   <span class="param
 
 <h3>Revisar el equipo de un cliente sin conectarse</h3>
 <pre><span class="cmd">&#128421;&#65039; Acceso remoto</span> &#8250; <span class="param">&#128232; Enviar al cliente</span> &#8250; Agente de análisis   <span class="comment"># instrucciones + tu código</span>
-<span class="comment"># Envía también el enlace a MASys_Agente_v5.7.3.exe (carpeta AGENTE\ de MASys, subido a OneDrive)</span>
+<span class="comment"># Envía también el enlace a MASys_Agente_v6.2.1.exe (carpeta AGENTE\ de MASys, subido a OneDrive)</span>
 <span class="comment"># El cliente pega el código, pulsa «Analizar y crear el archivo» y te manda el .msysinf</span>
 <span class="param">&#128229; Informes del agente</span> &#8250; <span class="param">&#128229; Abrir archivo…</span> &#8250; cliente = <span class="string">Asesoría del Norte</span>
 <span class="param">&#127760; Ver informe</span>   ·   <span class="param">&#8644; Cambios con el anterior</span>   <span class="comment"># al mes siguiente</span></pre>
@@ -1687,7 +1885,7 @@ Dirección = <span class="string">midominio.ddns.net</span>   <span class="param
 </div>
 </section>
 
-<footer>MASys &middot; Versión 5.7.3 &middot; Actualizado el 18/11/2026<br>Aplicación desarrollada por Masoft.es</footer>
+<footer>MASys &middot; Versión 6.2.1 &middot; Actualizado el 12/12/2026<br>Aplicación desarrollada por Masoft.es</footer>
 </main>
 </body>
 </html>

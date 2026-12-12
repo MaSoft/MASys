@@ -737,6 +737,9 @@ class PermisosMixin:
         self._perm_pintar_analisis()
         self.set_status(f"✅ Permisos leídos: {len(lec.elementos)} elementos, {len(self._perm_hallazgos)} cosas a revisar")
         piezas.refrescar_export(self)
+        aviso = getattr(self, "_sa_lectura_cambiada", None)      # 5.9.0: pestañas de MAPermisos
+        if aviso is not None:
+            aviso()
 
     def _perm_filtra(self, e: dom.Elemento, f: int, texto: str) -> bool:
         lec = self._perm_lec
@@ -1230,7 +1233,7 @@ class PermisosMixin:
 
     def _perm_listar_copias(self):
         carpeta = dom.carpeta_copias()
-        archivos = [os.path.join(carpeta, f) for f in os.listdir(carpeta) if f.lower().endswith(dom.EXTENSION)]
+        archivos = [os.path.join(carpeta, f) for f in os.listdir(carpeta) if f.lower().endswith((dom.EXTENSION, dom.EXTENSION_MAPERMISOS))]
         cache = self._perm_resumenes
 
         def trabajo():
@@ -1309,7 +1312,7 @@ class PermisosMixin:
         self._perm_cargar_copia(ruta, lambda lec: (self._perm_cargar(lec, ruta), self.compartidas_tabs.setCurrentIndex(1)))
 
     def _perm_otra_copia(self):
-        ruta = dialogo_abrir_archivo(self, "Copia de permisos", dom.carpeta_copias(), f"Copias de permisos (*{dom.EXTENSION})")
+        ruta = dialogo_abrir_archivo(self, "Copia de permisos", dom.carpeta_copias(), f"Copias de permisos (*{dom.EXTENSION} *{dom.EXTENSION_MAPERMISOS})")
         if not ruta:
             return
         caja = QMessageBox(self)

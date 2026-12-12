@@ -100,9 +100,12 @@ DEFAULT_TAB_CONFIG = {
         {"name": "🌐 Redes", "visible": True},
         {"name": "🛡️ Seguridad", "visible": True},
         {"name": "💽 Discos Duros", "visible": True},
+        {"name": "💾 Espacio en disco", "visible": True},
+        {"name": "☁️ Nubes y remotos", "visible": True},
         {"name": "🔑 Licencias", "visible": True},
         {"name": "📦 Gestor de Paquetes", "visible": True},
         {"name": "🔍 Red Local", "visible": True},
+        {"name": "📡 Escáner de red", "visible": True},
         {"name": "🧪 Herramientas de red", "visible": True},
         {"name": "🗄️ SQL Server", "visible": True},
         {"name": "🧳 Inventario de migración", "visible": True}
@@ -145,6 +148,8 @@ SECTION_CATEGORY = {
     "💾 Unidades Remotas": "disco",
     "📁 Contenido": "disco",
     "💽 Discos Duros": "disco",
+    "💾 Espacio en disco": "disco",
+    "☁️ Nubes y remotos": "disco",
 
     "📶 WiFi": "red",
     "🌐 Conexiones Red": "red",
@@ -152,6 +157,7 @@ SECTION_CATEGORY = {
     "🔒 Conexiones Remotas": "red",
     "🌐 Redes": "red",
     "🔍 Red Local": "red",
+    "📡 Escáner de red": "red",
     "🧪 Herramientas de red": "red",
 
     "👥 Usuarios": "usuarios",

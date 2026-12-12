@@ -158,6 +158,16 @@ class ListaModulos(QWidget):
     def repintar(self):
         self._pintar()
 
+    def wheelEvent(self, e):
+        """6.2.1: la rueda del ratón dentro de la zona de las fichas hace lo mismo que ▲ / ▼ (una página por
+        muesca). Se acumula el giro para que un panel táctil (pasos pequeños) no salte varias páginas de golpe."""
+        self._giro = getattr(self, "_giro", 0) + e.angleDelta().y()
+        while abs(self._giro) >= 120:
+            paso = 1 if self._giro < 0 else -1
+            self._giro += 120 * paso
+            self.mover(paso * POR_PAGINA)
+        e.accept()
+
     def resizeEvent(self, e):
         super().resizeEvent(e)
         self._igualar_altos()

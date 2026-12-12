@@ -1,5 +1,7 @@
 # -*- coding: utf-8 -*-
 """Motor de permisos de carpetas (sin Qt) para la sección 📂 Carpetas Compartidas.
+5.9.0: sustituido por la versión ampliada de MAPermisos (copia propia, no se propagan cambios): altas y bajas en
+masa, matriz, quién llega, clase de cuenta y los arreglos de Entrada.clave y de los SID de los permisos de red.
 
 Lo que hace: leer los permisos NTFS (propietario, herencia y cada entrada)
 de un árbol de carpetas local o de red, guardarlos en una copia, restaurarlos
@@ -47,8 +49,10 @@ import win32security
 import win32wnet
 
 FORMATO = "MASYS-PERMISOS"
+FORMATO_MAPERMISOS = "MAPERMISOS-PERMISOS"   # las copias de MAPermisos también se abren
 VERSION_FORMATO = 1
 EXTENSION = ".msysperm"
+EXTENSION_MAPERMISOS = ".maperm"
 
 # Qué archivos se leen además de las carpetas
 ARCHIVOS_NINGUNO, ARCHIVOS_PROPIOS, ARCHIVOS_TODOS = 0, 1, 2
@@ -255,7 +259,11 @@ class Entrada:
     def clave(self) -> Tuple:
         """Para comparar sin importar cómo se escribió el derecho («FA» = «0x1f01ff»)."""
         b = "".join(sorted(_banderas(self.banderas) - {"ID"}))
-        return (self.tipo.upper(), b, mascara_efectiva(self.mascara), sid_canonico(self.sid), self.resto)
+        # resto sin los campos vacíos del final: una entrada creada aquí lleva () y la misma leída del SDDL ('', '')
+        r = tuple(self.resto)
+        while r and not r[-1]:
+            r = r[:-1]
+        return (self.tipo.upper(), b, mascara_efectiva(self.mascara), sid_canonico(self.sid), r)
 
     def sin_herencia(self) -> "Entrada":
         """La misma entrada como propia (al cortar la herencia copiando lo heredado)."""
@@ -554,6 +562,41 @@ class Lectura:
         return s.startswith("S-1-5-21-") and not self.cuentas.get(s, ("", 0))[0]
 
 
+# ── Clase de cuenta (filtros por tipo, como Compartidas V.3: sistema / «Todos» / usuarios) ────────────────
+USUARIOS_DOMINIO = "Usuarios del dominio"
+USUARIOS_LOCALES = "Usuarios locales"
+GRUPOS_DOMINIO = "Grupos del dominio"
+GRUPOS_LOCALES = "Grupos locales"
+CUENTAS_SISTEMA = "Cuentas integradas del sistema"
+CUENTA_TODOS = "Todos y anónimos"
+CUENTAS_ELIMINADAS = "Cuentas eliminadas o desconocidas"
+CLASES_CUENTA = [USUARIOS_DOMINIO, USUARIOS_LOCALES, GRUPOS_DOMINIO, GRUPOS_LOCALES, CUENTAS_SISTEMA, CUENTA_TODOS,
+                 CUENTAS_ELIMINADAS]
+CLASES_USUARIO = {USUARIOS_DOMINIO, USUARIOS_LOCALES}
+COLOR_CLASE = {USUARIOS_DOMINIO: "#2A78D6", USUARIOS_LOCALES: "#1BAF7A", GRUPOS_DOMINIO: "#4A3AA7",
+               GRUPOS_LOCALES: "#0EA5B7", CUENTAS_SISTEMA: "#8E7CC3", CUENTA_TODOS: "#EB6834", CUENTAS_ELIMINADAS: "#DC2626"}
+
+
+def clase_cuenta(lec: "Lectura", sid: str) -> str:
+    """Clase de la cuenta para los filtros. Local = su dominio es el propio equipo de la lectura; las cuentas
+    integradas (BUILTIN, NT AUTHORITY, NT SERVICE, CREADOR PROPIETARIO…) no son de nadie en concreto."""
+    s = sid_canonico(sid)
+    if s in (TODOS, ANONIMO):
+        return CUENTA_TODOS
+    if not s.startswith("S-1-5-21-"):
+        return CUENTAS_SISTEMA
+    nombre, tipo = lec.cuentas.get(s, ("", 0))
+    if not nombre or tipo in (6, 7, 8):
+        return CUENTAS_ELIMINADAS
+    dominio = nombre.split("\\")[0].upper() if "\\" in nombre else ""
+    local = bool(dominio) and dominio == (lec.equipo or "").upper()
+    if tipo == 1:
+        return USUARIOS_LOCALES if local else USUARIOS_DOMINIO
+    if tipo == 9:                                           # cuenta de equipo: va con las del dominio
+        return USUARIOS_DOMINIO
+    return GRUPOS_LOCALES if local else GRUPOS_DOMINIO     # los grupos locales de dominio también son alias (4)
+
+
 def _atributos(entrada) -> int:
     try:
         return entrada.stat(follow_symlinks=False).st_file_attributes
@@ -645,8 +688,9 @@ def leer_arbol(raiz: str, profundidad: int = 99, archivos: int = ARCHIVOS_PROPIO
                 progreso(len(lec.elementos), f"Leyendo permisos: {min(inicio + 1000, len(pendientes))} de {len(pendientes)}")
     if progreso:
         progreso(len(lec.elementos), "Buscando los nombres de las cuentas…")
-    _resolver_cuentas(lec)
+    # Primero los recursos: sus cuentas (permisos de red) también necesitan nombre (antes salía «S-1-1-0»)
     lec.recursos, lec.aviso_recursos = leer_recursos(raiz)
+    _resolver_cuentas(lec)
     return lec
 
 
@@ -775,11 +819,11 @@ def cargar(ruta: str) -> Lectura:
         with gzip.open(ruta, "rt", encoding="utf-8") as f:
             d = json.load(f)
     except (OSError, ValueError) as e:
-        raise ValueError(f"No es una copia de permisos de MASys o está dañada:\n{ruta}\n\n{e}")
-    if d.get("formato") != FORMATO:
-        raise ValueError(f"No es una copia de permisos de MASys:\n{ruta}")
+        raise ValueError(f"No es una copia de permisos o está dañada:\n{ruta}\n\n{e}")
+    if d.get("formato") not in (FORMATO, FORMATO_MAPERMISOS):
+        raise ValueError(f"No es una copia de permisos:\n{ruta}")
     if int(d.get("version", 0)) > VERSION_FORMATO:
-        raise ValueError("La copia se hizo con una versión más nueva de MASys: actualiza MASys para abrirla.")
+        raise ValueError("La copia se hizo con una versión más nueva: actualiza MASys para abrirla.")
     lec = Lectura(raiz=d["raiz"], equipo=d.get("equipo", ""), fecha=d.get("fecha", ""), usuario=d.get("usuario", ""),
                   archivos=int(d.get("archivos", ARCHIVOS_PROPIOS)), profundidad=int(d.get("profundidad", 99)),
                   ocultas=bool(d.get("ocultas", True)), parcial=bool(d.get("parcial")), origen=d.get("origen", ""),
@@ -794,8 +838,8 @@ def resumen_copia(ruta: str) -> Dict[str, object]:
     """Datos para la lista de copias (sin montar los objetos)."""
     with gzip.open(ruta, "rt", encoding="utf-8") as f:
         d = json.load(f)
-    if d.get("formato") != FORMATO:
-        raise ValueError("No es una copia de permisos de MASys")
+    if d.get("formato") not in (FORMATO, FORMATO_MAPERMISOS):
+        raise ValueError("No es una copia de permisos")
     return {"ruta": ruta, "fecha": d.get("fecha", ""), "equipo": d.get("equipo", ""), "raiz": d.get("raiz", ""),
             "elementos": len(d.get("elementos", [])), "recursos": len(d.get("recursos", [])),
             "parcial": bool(d.get("parcial")), "origen": d.get("origen", ""), "usuario": d.get("usuario", ""),
@@ -821,13 +865,13 @@ def diferencias(antes: Descriptor, despues: Descriptor, nombre: Callable[[str], 
     if sid_canonico(antes.propietario) != sid_canonico(despues.propietario):
         cambios.append(f"Propietario: {nombre(antes.propietario)} → {nombre(despues.propietario)}")
     if antes.protegida != despues.protegida:
-        cambios.append("Herencia: " + ("se corta" if despues.protegida else "vuelve a heredar de la carpeta de arriba"))
+        cambios.append("Herencia: " + ("se deshabilita" if despues.protegida else "vuelve a heredar de la carpeta superior"))
     if antes.sin_dacl != despues.sin_dacl:
         cambios.append("Sin permisos (acceso total)" if despues.sin_dacl else "Vuelve a tener permisos")
     a = {e.clave(): e for e in antes.propias}
     b = {e.clave(): e for e in despues.propias}
     cambios += [f"✕ Quitar: {describir_entrada(e, nombre)}" for k, e in a.items() if k not in b]
-    cambios += [f"+ Poner: {describir_entrada(e, nombre)}" for k, e in b.items() if k not in a]
+    cambios += [f"+ Añadir: {describir_entrada(e, nombre)}" for k, e in b.items() if k not in a]
     if not cambios and [e.clave() for e in antes.propias] != [e.clave() for e in despues.propias]:
         cambios.append("Mismo contenido en otro orden")
     return cambios
@@ -1029,7 +1073,7 @@ def escribir(ruta: str, desc: Descriptor, propietario: bool = True, permisos: bo
         win32security.SetSecurityInfo(h, win32security.SE_FILE_OBJECT, info, dueno, None, dacl, None)
     finally:
         h.Close()
-    return "Escrito con el privilegio de restauración (la carpeta no daba acceso): lo de dentro no se ha recalculado"
+    return "Escrito con el privilegio de restauración (la carpeta no daba acceso): la herencia del contenido no se ha recalculado"
 
 
 def copia_previa(raiz: str, rels: Iterable[str], origen: str, carpeta: Optional[str] = None,
@@ -1113,7 +1157,7 @@ def planificar_recursos(copia: Lectura, raiz_destino: str, equivalencias: Iterab
             continue
         detalle = diferencias(Descriptor.desde_sddl(actual), objetivo, copia.nombre)
         if os.path.normcase(carpeta.rstrip("\\")) != os.path.normcase(ruta.rstrip("\\")):
-            detalle.append(f"Ojo: en el destino apunta a {carpeta} (no se cambia)")
+            detalle.append(f"Atención: en el destino apunta a {carpeta} (no se cambia)")
         if Descriptor.desde_sddl(actual).clave() != objetivo.clave():
             salida.append(CambioRecurso(r.nombre, CAMBIA, detalle, sddl, carpeta, r.descripcion))
     return salida, "\n".join(avisos)
@@ -1178,12 +1222,12 @@ def analizar(lec: Lectura) -> List[Hallazgo]:
         donde = e.rel or "(carpeta principal)"
         if e.error:
             h.append(Hallazgo(AVISO, "No se pudieron leer los permisos", donde, "", e.error,
-                              "Tomar posesión con 👤 Propietario y volver a leer"))
+                              "Cambiar el propietario y volver a leer"))
             continue
         d = e.descriptor
         if d.sin_dacl:
             h.append(Hallazgo(CRITICO, "Sin permisos: acceso total para todos", donde, "", "La carpeta no tiene lista de permisos",
-                              "Editar los permisos y dejar solo los grupos que deben entrar"))
+                              "Editar los permisos y dejar solo los grupos que deben tener acceso"))
             continue
         if lec.huerfana(d.propietario):
             h.append(Hallazgo(AVISO, "Propietario eliminado", donde, nombre(d.propietario),
@@ -1191,11 +1235,11 @@ def analizar(lec: Lectura) -> List[Hallazgo]:
         elif e.carpeta and lec.tipo(d.propietario) == 1 and dueno_padre(e) != sid_canonico(d.propietario):
             # Solo donde empieza (lo de dentro con el mismo dueño no se repite)
             h.append(Hallazgo(INFO_, "Propietario: un usuario", donde, nombre(d.propietario),
-                              "El propietario puede cambiar los permisos aunque no los tenga (también lo de dentro con el mismo dueño)",
+                              "El propietario puede cambiar los permisos aunque no los tenga (también en el contenido con el mismo propietario)",
                               "Cambiar el propietario a Administradores"))
         if d.protegida:
-            h.append(Hallazgo(INFO_, "Herencia cortada", donde, "", "No recibe los permisos de la carpeta de arriba",
-                              "Comprobar que es a propósito"))
+            h.append(Hallazgo(INFO_, "Herencia deshabilitada", donde, "", "No recibe los permisos de la carpeta superior",
+                              "Comprobar que es intencionado"))
         if (d.protegida or d.propias) and e.carpeta and not d.entradas:
             h.append(Hallazgo(AVISO, "Nadie tiene acceso", donde, "", "La lista de permisos está vacía",
                               "Editar los permisos o tomar posesión"))
@@ -1212,7 +1256,7 @@ def analizar(lec: Lectura) -> List[Hallazgo]:
                 continue
             if x.denegar:
                 h.append(Hallazgo(AVISO, "Entrada de denegar", donde, cuenta, describir_entrada(x, nombre),
-                                  "Mejor no dar el permiso que denegarlo: denegar gana a cualquier permiso"))
+                                  "Preferible no conceder el permiso a denegarlo: denegar prevalece sobre cualquier permiso"))
                 continue
             if not x.permitir:
                 continue
@@ -1227,10 +1271,10 @@ def analizar(lec: Lectura) -> List[Hallazgo]:
                                   "Dar Modificar en vez de Control total"))
             if lec.tipo(x.sid) == 1:
                 h.append(Hallazgo(INFO_, "Permiso directo a un usuario", donde, cuenta, describir_entrada(x, nombre),
-                                  "Mejor dar los permisos a un grupo y meter al usuario en él"))
+                                  "Asignar los permisos a un grupo y añadir el usuario a ese grupo"))
     for rel in lec.sin_listar:
-        h.append(Hallazgo(AVISO, "No se pudo ver lo que hay dentro", rel or "(carpeta principal)", "",
-                          "Sin permiso para listar el contenido", "Tomar posesión con 👤 Propietario y volver a leer"))
+        h.append(Hallazgo(AVISO, "No se pudo listar el contenido", rel or "(carpeta principal)", "",
+                          "Sin permiso para listar el contenido", "Cambiar el propietario y volver a leer"))
     por_rel = lec.por_rel()
     for r in lec.recursos:
         rd = r.descriptor
@@ -1244,12 +1288,12 @@ def analizar(lec: Lectura) -> List[Hallazgo]:
             for x in el.descriptor.entradas)
         if ntfs_abre:
             h.append(Hallazgo(CRITICO, "Todos pueden escribir por la red", r.rel or "(carpeta principal)", f"\\\\{lec.equipo}\\{r.nombre}",
-                              "El recurso compartido y los permisos de la carpeta dejan escribir a Todos",
+                              "El permiso de red y los permisos NTFS de la carpeta permiten escribir a Todos",
                               "Quitar Todos de los permisos de la carpeta"))
         else:
             h.append(Hallazgo(INFO_, "Recurso compartido abierto a todos", r.rel or "(carpeta principal)",
-                              f"\\\\{lec.equipo}\\{r.nombre}", "Por red da escritura a todos; lo limitan los permisos de la carpeta",
-                              "Normal si los permisos de la carpeta están bien"))
+                              f"\\\\{lec.equipo}\\{r.nombre}", "El permiso de red permite escribir a Todos; lo limitan los permisos NTFS de la carpeta",
+                              "Correcto si los permisos NTFS de la carpeta son adecuados"))
     orden = {CRITICO: 0, AVISO: 1, INFO_: 2}
     h.sort(key=lambda x: (orden.get(x.nivel, 3), x.tipo, x.rel.lower()))
     return h
@@ -1283,7 +1327,7 @@ def grupos_de(nombre: str, raiz: str) -> Tuple[str, str, Set[str], List[str]]:
             if aviso:
                 avisos.append(aviso)
     elif tipo in (2, 4, 5):
-        avisos.append("Es un grupo: se ve lo que tiene el grupo, no lo que tiene cada usuario por otros grupos.")
+        avisos.append("Es un grupo: se muestran sus permisos, no los que cada miembro obtiene por otros grupos.")
     return sid, completo, sids, avisos
 
 
@@ -1476,3 +1520,177 @@ def quitar_cuenta_de_rama(lec: Lectura, rel_base: str, sid: str) -> List[Tuple[s
         if claves:
             salida.append((e.rel, sin_entradas(e.descriptor, claves)))
     return salida
+
+
+# ── Altas y bajas en masa (de MAPermisos) ──────────────────────────────────────
+
+ALTA_COPIAR, ALTA_CAMBIAR, ALTA_QUITAR = "copiar", "cambiar", "quitar"
+
+
+@dataclass
+class CambioMasa:
+    """Un elemento (carpeta, archivo o recurso compartido) que cambia en un alta o baja."""
+    rel: str
+    carpeta: bool
+    detalle: List[str]
+    objetivo: Descriptor
+    recurso: str = ""             # nombre del recurso compartido si es un permiso de red
+    propietario: bool = False     # también cambia el propietario
+
+
+def _con_sid_cambiado(desc: Descriptor, origen: str, destino: str, quitar_origen: bool, propietario: bool) -> Descriptor:
+    """Copia de las entradas PROPIAS de la cuenta origen para la cuenta destino (sin repetir las que ya tenga).
+    quitar_origen: además se quitan las del origen (cambiar una cuenta por otra)."""
+    nuevo = Descriptor.desde_sddl(desc.sddl())
+    o, d = sid_canonico(origen), sid_canonico(destino)
+    propias = nuevo.propias
+    ya = {x.clave() for x in propias if x.sid == d}
+    nuevas = []
+    for x in propias:
+        if x.sid != o:
+            continue
+        copia = Entrada(x.tipo, x.banderas, x.derechos, d, x.resto)
+        if copia.clave() not in ya:
+            nuevas.append(copia)
+            ya.add(copia.clave())
+    resto = [x for x in propias if not (quitar_origen and x.sid == o)]
+    nuevo.entradas = ordenar_canonico(resto + nuevas) + nuevo.heredadas
+    if propietario and sid_canonico(nuevo.propietario) == o:
+        nuevo.propietario = d
+    return nuevo
+
+
+def planificar_masa(lec: Lectura, accion: str, origen: str, destino: str = "", rama: str = "",
+                    propietario: bool = True, red: bool = True) -> List[CambioMasa]:
+    """Qué cambia al copiar los permisos de una cuenta a otra (alta de un empleado con el mismo puesto), al cambiar
+    una cuenta por otra (relevo) o al quitar una cuenta de todo (baja). Solo se tocan las entradas PROPIAS: lo
+    heredado lo recalcula Windows. Con red=True también los permisos de los recursos compartidos leídos."""
+    o = sid_canonico(origen)
+    d = sid_canonico(destino) if destino else ""
+    if accion not in (ALTA_COPIAR, ALTA_CAMBIAR, ALTA_QUITAR):
+        raise ValueError(f"Acción desconocida: {accion}")
+    if accion != ALTA_QUITAR and not d:
+        raise ValueError("Falta la cuenta de destino.")
+    if d and d == o:
+        raise ValueError("La cuenta de origen y la de destino son la misma.")
+    nombre = lec.nombre
+    salida: List[CambioMasa] = []
+    for e in sorted(lec.elementos, key=lambda x: (x.nivel, x.rel.lower())):
+        if e.error or not e.sddl or not _en_rama(e.rel, rama):
+            continue
+        antes = e.descriptor
+        tiene = any(x.sid == o for x in antes.propias)
+        es_dueno = propietario and sid_canonico(antes.propietario) == o
+        if not tiene and not es_dueno:
+            continue
+        if accion == ALTA_QUITAR:
+            claves = {x.clave() for x in antes.propias if x.sid == o}
+            despues = sin_entradas(antes, claves) if claves else Descriptor.desde_sddl(antes.sddl())
+            if es_dueno:
+                despues.propietario = ADMINISTRADORES
+        else:
+            despues = _con_sid_cambiado(antes, o, d, accion == ALTA_CAMBIAR,
+                                        propietario and accion == ALTA_CAMBIAR)
+        if despues.clave() == antes.clave():
+            continue
+        salida.append(CambioMasa(e.rel, e.carpeta, diferencias(antes, despues, nombre), despues,
+                                 propietario=sid_canonico(antes.propietario) != sid_canonico(despues.propietario)))
+    if red:
+        for r in lec.recursos:
+            if not _en_rama(r.rel, rama):      # un recurso que abarca más que la rama elegida no se toca
+                continue
+            antes = r.descriptor
+            if antes.sin_dacl or not any(x.sid == o for x in antes.entradas):
+                continue
+            if accion == ALTA_QUITAR:
+                despues = Descriptor.desde_sddl(antes.sddl())
+                despues.entradas = [x for x in despues.entradas if x.sid != o]
+            else:
+                despues = Descriptor.desde_sddl(antes.sddl())
+                ya = {x.clave() for x in despues.entradas if x.sid == d}
+                nuevas = []
+                for x in despues.entradas:
+                    if x.sid == o:
+                        c = Entrada(x.tipo, x.banderas, x.derechos, d, x.resto)
+                        if c.clave() not in ya:
+                            nuevas.append(c)
+                            ya.add(c.clave())
+                resto = [x for x in despues.entradas if not (accion == ALTA_CAMBIAR and x.sid == o)]
+                despues.entradas = ordenar_canonico(resto + nuevas)
+            detalle = diferencias(antes, despues, nombre)
+            # En los recursos compartidos todas las entradas son «propias»: diferencias() las compara igual
+            if [x.clave() for x in antes.entradas] == [x.clave() for x in despues.entradas]:
+                continue
+            salida.append(CambioMasa(r.rel, True, ["Permisos de red: " + x for x in detalle] or ["Permisos de red"],
+                                     despues, recurso=r.nombre))
+    return salida
+
+
+def aplicar_masa(lec: Lectura, cambios: Iterable[CambioMasa], progreso=None, parar=None) -> List[Tuple[str, bool, str]]:
+    """Escribe los cambios de un alta o baja, de arriba abajo. [(rel o recurso, ok, mensaje)]."""
+    resultado = []
+    servidor = None
+    pendientes = sorted(cambios, key=lambda c: (1 if c.recurso else 0, c.rel.count("\\") if c.rel else -1, c.rel.lower()))
+    for n, c in enumerate(pendientes, 1):
+        if parar and parar():
+            break
+        etiqueta = f"Recurso {c.recurso}" if c.recurso else (c.rel or "(carpeta principal)")
+        if progreso:
+            progreso(n, etiqueta)
+        try:
+            if c.recurso:
+                if servidor is None:
+                    servidor, _b = ruta_local_en_servidor(lec.raiz)
+                aplicar_recurso(servidor, c.recurso, c.objetivo.sddl())
+                resultado.append((etiqueta, True, "Permisos de red cambiados"))
+            else:
+                ruta = lec.ruta(c.rel)
+                resultado.append((etiqueta, True, escribir(ruta, c.objetivo, propietario=c.propietario, permisos=True)))
+        except (pywintypes.error, ValueError) as e:
+            resultado.append((etiqueta, False, getattr(e, "strerror", "") or str(e)))
+    return resultado
+
+
+# ── Matriz de cuentas por carpetas (de MAPermisos) ─────────────────────────────
+
+def matriz(lec: Lectura, nivel_max: int = 2, sin_administracion: bool = True) -> Tuple[List[str], List[Tuple[str, Dict[str, str]]]]:
+    """(cuentas, filas) con el nivel de permiso de cada cuenta (tal como figura, sin desplegar grupos) en cada carpeta
+    hasta nivel_max. Sirve para exportar «quién tiene qué» a una hoja."""
+    cuentas: Dict[str, str] = {}
+    filas: List[Tuple[str, Dict[str, str]]] = []
+    for e in sorted((x for x in lec.elementos if x.carpeta and x.nivel <= nivel_max),
+                    key=lambda x: (x.rel.lower())):
+        if e.error or not e.sddl:
+            filas.append((e.rel or "(carpeta principal)", {}))
+            continue
+        d = e.descriptor
+        fila: Dict[str, str] = {}
+        sids = {x.sid for x in d.entradas if not x.solo_herencia}
+        for s in sids:
+            if sin_administracion and es_administracion(s):
+                continue
+            m, _p, contra = acceso_efectivo(d, {s}, False)
+            texto = nombre_nivel(m) if m else ("Denegado" if contra else "")
+            if texto:
+                n = lec.nombre(s)
+                cuentas[n.lower()] = n
+                fila[n] = texto
+        filas.append((e.rel or "(carpeta principal)", fila))
+    return sorted(cuentas.values(), key=str.lower), filas
+
+
+def quien_llega(lec: Lectura, rel: str) -> List[Dict[str, object]]:
+    """Cuentas y grupos con alguna entrada en esa carpeta (propia o heredada), con su nivel y de dónde viene."""
+    e = lec.por_rel().get(rel.lower())
+    if e is None or e.error or not e.sddl:
+        return []
+    d = e.descriptor
+    filas = []
+    for x in d.entradas:
+        if x.solo_herencia:
+            continue
+        filas.append({"sid": x.sid, "cuenta": lec.nombre(x.sid), "tipo": TIPOS_CUENTA.get(lec.tipo(x.sid), ""),
+                      "permiso": "Permitir" if x.permitir else ("Denegar" if x.denegar else x.tipo),
+                      "nivel": nombre_nivel(x.mascara), "aplica": texto_aplica(x.banderas),
+                      "origen": "Heredado" if x.heredada else "Propio", "mascara": mascara_efectiva(x.mascara)})
+    return filas

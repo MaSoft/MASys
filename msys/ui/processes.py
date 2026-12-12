@@ -21,6 +21,7 @@ from msys.models.rows import ProcessRow, PROCESS_PRIORITY_LABELS, _CRITICAL_PROC
 from msys.models.table_models import ProcessTableModel, ProcessFilterProxy
 from msys.widgets.delegates import _setup_header
 from msys.collectors import ProcessCollector
+from msys.ui.grupos_proc_serv import envolver
 
 
 # 5.4.0: antes «{verbo}ando» daba «Finalizarando», «Detenerando», «Activarando»...
@@ -172,7 +173,9 @@ class ProcesosMixin:
 
         layout.addWidget(splitter, 1)
 
-        return tab
+        # 6.2.0: grupos y BLOQUEADOS de MAProcess (sin su vigilancia, que se queda en la app)
+        cont, self.grupos_procesos = envolver(self, tab, "proceso", "📋 Procesos")
+        return cont
 
     def _crear_panel_detalle_proceso(self):
         """Panel de detalle bajo la tabla de Procesos (ruta del ejecutable,
@@ -499,6 +502,9 @@ class ProcesosMixin:
         act_nota = menu.addAction("📝 Editar nota")
         act_borrar_nota = menu.addAction("✕ Borrar nota") if self._nota_de_proceso(row.name) is not None else None
         menu.addSeparator()
+        act_grupo = menu.addAction("🗂️ Añadir a grupo…")
+        act_bloq = menu.addAction("🔒 Añadir bloqueo")
+        menu.addSeparator()
         act_loc  = menu.addAction("📂 Abrir ubicación del ejecutable")
         act_hash = menu.addAction("🔑 Ver hash SHA-256 del ejecutable")
         act_sig  = menu.addAction("🔏 Verificar firma digital")
@@ -517,6 +523,10 @@ class ProcesosMixin:
             self._editar_nota_proceso()
         elif act_borrar_nota is not None and action == act_borrar_nota:
             self._borrar_nota_proceso()
+        elif action == act_grupo:
+            self.grupos_procesos.anadir_a_grupo([row.name])
+        elif action == act_bloq:
+            self.grupos_procesos.bloquear([row.name])
 
         elif action == act_loc:
             if ruta:

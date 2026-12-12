@@ -228,6 +228,10 @@ from msys.ui.iconos import IconosMixin
 from msys.ui.asociaciones import AsociacionesMixin
 from msys.ui.caracteristicas import CaracteristicasMixin
 from msys.ui.herramientas_red import HerramientasRedMixin
+from msys.ui.escaner_red import EscanerRedMixin
+from msys.ui.servidor_archivos import ServidorArchivosMixin
+from msys.ui.espacio_disco import EspacioDiscoMixin
+from msys.ui.nubes_remotos import NubesRemotosMixin
 from msys.ui.migracion import MigracionMixin
 from msys.ui.movil import MovilMixin
 from msys.ui.estabilidad import EstabilidadMixin
@@ -254,7 +258,7 @@ class ShareInspector(
     ReportingMixin, ConfiguracionMixin, SoporteMixin,
     IconosMixin, AsociacionesMixin, CaracteristicasMixin, HerramientasRedMixin, MigracionMixin, MovilMixin,
     EstabilidadMixin, VisitasMixin, ConocimientoMixin, AccesoRemotoMixin, CorreoMixin, EquipoRemotoMixin,
-    HerramientasWinMixin, M365Mixin,
+    HerramientasWinMixin, M365Mixin, EscanerRedMixin, ServidorArchivosMixin, EspacioDiscoMixin, NubesRemotosMixin,
 ):
     def __init__(self):
         super().__init__()
@@ -519,6 +523,18 @@ class ShareInspector(
         # Red Local: dispositivos conocidos vía tabla ARP (nuevo)
         self.tab_red_local = self.crear_tab_red_local()
         self._add_section(self.tab_red_local, "🔍 Red Local")
+
+        # 6.0.0: Espacio en disco = operativa de MASize (motor copiado en msys/domain/espacio)
+        self.tab_espacio_disco = self.crear_tab_espacio_disco()
+        self._add_section(self.tab_espacio_disco, "💾 Espacio en disco")
+
+        # 6.1.0: Nubes y remotos = operativa de MArchivos escritorio (motor copiado en msys/domain/nubes)
+        self.tab_nubes = self.crear_tab_nubes()
+        self._add_section(self.tab_nubes, "☁️ Nubes y remotos")
+
+        # 5.8.0: Escáner de red = operativa de MAScanRed (motor copiado en msys/domain/escaner_red, sin vigilante)
+        self.tab_escaner_red = self.crear_tab_escaner_red()
+        self._add_section(self.tab_escaner_red, "📡 Escáner de red")
 
         # Herramientas de red: diagnóstico por capas (motor de MAOSI) y consultas
         self.tab_herramientas_red = self.crear_tab_herramientas_red()
@@ -2432,6 +2448,10 @@ class ShareInspector(
 
         if getattr(self, "_tray_icon", None):
             self._tray_icon.hide()
+
+        self._escaner_red_cerrar()
+        self._espacio_cerrar()
+        self._nubes_cerrar()
 
         if self.worker and self.worker.isRunning():
             self.worker.terminate()

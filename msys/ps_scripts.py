@@ -3863,8 +3863,7 @@ try {
 $result | ConvertTo-Json -Depth 4
 """
 
-# Puerto de Start-DiskCleanup de Mantenimientov2.ps1 (I:\OneDrive\ZONA
-# TRABAJO\LAUNCHER\SCRIPTS\MANTENIMIENTO V2), simplificado para MASys:
+# Puerto de Start-DiskCleanup de Mantenimientov2.ps1, simplificado para MASys:
 # valores fijos en vez de $config, SIN DeepClean/ResetBase de WinSxS
 # (irreversible, fuera de alcance de una limpieza automática), y SIN el
 # escaneo de "carpetas grandes" (la pestaña Contenido de MASys ya lo

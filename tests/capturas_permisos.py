@@ -38,12 +38,15 @@ from msys.domain import permisos as dom  # noqa: E402
 from msys.ui import permisos as ui  # noqa: E402
 from msys.ui.permisos import PermisosMixin  # noqa: E402
 from msys.ui.shares import CompartidasMixin  # noqa: E402
+from msys.ui.servidor_archivos import ServidorArchivosMixin  # noqa: E402
 
 BASE = tempfile.mkdtemp(prefix="msys_cap_perm_")
 DATOS = os.path.join(BASE, "Datos")
 COPIAS = os.path.join(BASE, "copias")
 os.makedirs(COPIAS)
 dom.carpeta_copias = lambda: COPIAS          # nada a INFORMES del proyecto
+from msys.domain.servidor_archivos import paths as _sa_paths  # noqa: E402
+_sa_paths.set_data_dir(BASE)                 # 5.9.0: eventos y auditoría tampoco al proyecto
 HUERFANA = "S-1-5-21-1004336348-1177238915-682003330-1105"
 problemas, avisos = [], []
 
@@ -76,7 +79,7 @@ class _Auditoria:
         print("   (historial)", kw.get("accion"), kw.get("objetivo"))
 
 
-class Host(QWidget, CompartidasMixin, PermisosMixin):
+class Host(QWidget, CompartidasMixin, PermisosMixin, ServidorArchivosMixin):
     def __init__(self):
         super().__init__()
         self.worker = None

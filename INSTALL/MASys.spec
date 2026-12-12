@@ -40,6 +40,9 @@ a = Analysis(
         + sorted(glob.glob(os.path.join(PROJECT_ROOT, 'msys', 'tools', 'win', 'Guia_*.html')))
         + [os.path.join(PROJECT_ROOT, 'msys', 'tools', 'win', n) for n in ('sqlite3.exe', 'SQLITE_FUENTE.txt')]
     ] + [
+        # 6.1.0: rclone para Nubes y remotos (operativa de MArchivos; licencia MIT; no va a Git)
+        (os.path.join(PROJECT_ROOT, 'msys', 'tools', 'rclone', 'rclone.exe'), 'msys/tools/rclone'),
+    ] + [
         # 5.7.0: herramientas de Microsoft 365 (copia propia de _TEMP\SCRIPTS_2), cada una en su carpeta
         (f, 'msys/tools/m365/' + os.path.basename(os.path.dirname(f)))
         for patron in ('*.ps1', 'Guia_*.html', 'plantilla_*.csv')

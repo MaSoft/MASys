@@ -221,6 +221,8 @@ class CompartidasMixin:
         self.compartidas_tabs = piezas.pestanas()
         self.compartidas_tabs.addTab(tab, "📂 Recursos compartidos")
         self.crear_pestanas_permisos(self.compartidas_tabs)
+        # 5.9.0: operativa de MAPermisos (recursos y SMB, altas y bajas, cuentas, actividad, auditoría, unidades)
+        self.crear_pestanas_servidor(self.compartidas_tabs)
         self.compartidas_tabs.currentChanged.connect(lambda _i: self._actualizar_barra_exportacion())
         return self.compartidas_tabs
 

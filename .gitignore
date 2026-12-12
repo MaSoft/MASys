@@ -30,3 +30,15 @@ SERVIDOR_RUSTDESK/datos/
 INSTALL/build_unico/
 
 
+
+# 5.8.0 Escáner de red: memoria de las redes (equipos, MAC, IP de clientes) y sus ajustes
+escaner_red.db
+escaner_red_ajustes.json
+# 5.9.0 Eventos de auditoría leídos del registro de Seguridad (usuarios, IP, archivos)
+permisos_eventos.db
+# 6.0.0 Espacio en disco: ajustes e historial de análisis (rutas y tamaños del equipo)
+espacio_ajustes.json
+HISTORIAL_ESPACIO/
+# 6.1.0 Nubes y remotos: conexiones cifradas, ajustes, historial y vista previa; rclone.exe (85 MB, se empaqueta al compilar)
+/NUBES/
+msys/tools/rclone/rclone.exe

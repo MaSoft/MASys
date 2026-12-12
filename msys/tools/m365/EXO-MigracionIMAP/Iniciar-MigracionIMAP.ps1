@@ -1,7 +1,7 @@
 ﻿#Requires -Version 5.1
 <#
 .SYNOPSIS
-    Lanza una migracion IMAP a Exchange Online (IONOS, Arsys, Google, cualquier servidor IMAP) desde un CSV.
+    Lanza una migracion IMAP a Exchange Online (IONOS, Google, cualquier servidor IMAP) desde un CSV.
 
 .DESCRIPTION
     1. Comprueba que cada buzon destino existe en Exchange Online (los que no, se apartan y se avisan).
@@ -167,7 +167,7 @@ try {
     }
 
     if (-not $origen) {
-        # Los servidores IMAP compartidos (IONOS, Arsys) cortan si se abren muchas conexiones a la vez: se limitan
+        # Los servidores IMAP compartidos (IONOS, Dinahosting) cortan si se abren muchas conexiones a la vez: se limitan
         $origen = New-MigrationEndpoint -IMAP -Name $NombreOrigen -RemoteServer $ServidorImap -Port $Puerto -Security $Seguridad `
             -MaxConcurrentMigrations $ConexionesSimultaneas -MaxConcurrentIncrementalSyncs ([math]::Max(1, [math]::Floor($ConexionesSimultaneas / 2)))
         Write-Ok "Origen '$NombreOrigen' creado"

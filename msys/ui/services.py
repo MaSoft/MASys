@@ -21,6 +21,7 @@ from msys.models.rows import ServiceRow, STARTUP_LABELS, _CRITICAL_SERVICES_LOWE
 from msys.models.table_models import ServiceTableModel, ServiceFilterProxy
 from msys.widgets.delegates import _setup_header
 from msys.collectors import ServiceCollector
+from msys.ui.grupos_proc_serv import envolver
 
 
 # 5.4.0: antes «{verbo}ando» daba «Finalizarando», «Detenerando», «Activarando»...
@@ -175,7 +176,9 @@ class ServiciosMixin:
 
         layout.addWidget(splitter, 1)
 
-        return tab
+        # 6.2.0: grupos y BLOQUEADOS de MAServ (sin su vigilancia, que se queda en la app)
+        cont, self.grupos_servicios = envolver(self, tab, "servicio", "📋 Servicios")
+        return cont
 
     def _crear_panel_detalle_servicio(self):
         """Panel de detalle bajo la tabla de Servicios (descripción,
@@ -487,6 +490,9 @@ class ServiciosMixin:
         act_nota = menu.addAction("📝 Editar nota")
         act_borrar_nota = menu.addAction("✕ Borrar nota") if row.name in self.service_notes else None
         menu.addSeparator()
+        act_grupo = menu.addAction("🗂️ Añadir a grupo…")
+        act_bloq = menu.addAction("🔒 Añadir bloqueo")
+        menu.addSeparator()
         act_hash = menu.addAction("🔑 Ver hash SHA-256 del ejecutable")
         act_sig = menu.addAction("🔏 Verificar firma digital")
         menu.addSeparator()
@@ -503,6 +509,10 @@ class ServiciosMixin:
             self._editar_nota_servicio()
         elif act_borrar_nota is not None and action == act_borrar_nota:
             self._borrar_nota_servicio()
+        elif action == act_grupo:
+            self.grupos_servicios.anadir_a_grupo([row.name])
+        elif action == act_bloq:
+            self.grupos_servicios.bloquear([row.name])
 
         elif action == act_hash:
             if not ruta:
